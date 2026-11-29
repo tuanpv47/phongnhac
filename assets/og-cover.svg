@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#3c3020" fill-opacity="0.05"/>
+    </pattern>
+    <radialGradient id="disc" cx="42%" cy="38%" r="78%">
+      <stop offset="0%" stop-color="#3d3123"/>
+      <stop offset="70%" stop-color="#2c2418"/>
+      <stop offset="100%" stop-color="#1f1811"/>
+    </radialGradient>
+    <linearGradient id="label" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c96f4e"/>
+      <stop offset="100%" stop-color="#a5523a"/>
+    </linearGradient>
+    <g id="note">
+      <ellipse cx="0" cy="0" rx="16" ry="11.5" transform="rotate(-18)" stroke="none"/>
+      <line x1="14.5" y1="-3" x2="14.5" y2="-72" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M14.5 -72 C 34 -64 42 -50 33 -30" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </g>
+  </defs>
+
+  <!-- nền giấy kem + chấm bi mờ -->
+  <rect width="1200" height="630" fill="#faf5ec"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+
+  <!-- mảng màu mềm -->
+  <ellipse cx="130" cy="610" rx="310" ry="210" fill="#7d8b6f" fill-opacity="0.10"/>
+  <ellipse cx="1130" cy="640" rx="300" ry="190" fill="#c26a4a" fill-opacity="0.08"/>
+
+  <!-- đĩa than góc phải trên -->
+  <g transform="translate(1120,58) scale(0.91)">
+    <circle r="252" fill="url(#disc)"/>
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.6">
+      <circle r="238"/><circle r="224"/><circle r="210"/><circle r="196"/>
+      <circle r="182"/><circle r="168"/><circle r="154"/><circle r="140"/>
+      <circle r="126"/><circle r="112"/><circle r="98"/>
+    </g>
+    <circle r="161" fill="none" stroke="#d99a3d" stroke-opacity="0.28" stroke-width="2"/>
+    <circle r="88" fill="url(#label)"/>
+    <circle r="88" fill="none" stroke="#8d3f2b" stroke-opacity="0.55" stroke-width="2.5"/>
+    <circle r="68" fill="none" stroke="#faf5ec" stroke-opacity="0.35" stroke-width="1.4"/>
+    <path id="labelArc" d="M -56 0 A 56 56 0 0 1 56 0" fill="none"/>
+    <text font-family="Avenir, Avenir Next, Helvetica" font-weight="700" font-size="16" letter-spacing="3.5" fill="#faf5ec" fill-opacity="0.92">
+      <textPath xlink:href="#labelArc" startOffset="50%" text-anchor="middle">PHÒNG NHẠC</textPath>
+    </text>
+    <circle r="11" fill="#faf5ec"/>
+    <circle r="4.5" fill="#2c2418"/>
+  </g>
+
+  <!-- nốt nhạc bay -->
+  <use xlink:href="#note" transform="translate(700,150) scale(0.75) rotate(-12)" fill="#7d8b6f" stroke="#7d8b6f"/>
+  <use xlink:href="#note" transform="translate(852,348) scale(1.3) rotate(-8)" fill="#c26a4a" stroke="#c26a4a"/>
+  <use xlink:href="#note" transform="translate(958,462) scale(0.95) rotate(10)" fill="#d99a3d" stroke="#d99a3d"/>
+
+  <!-- kicker -->
+  <g transform="translate(90,96)">
+    <rect width="504" height="56" rx="28" fill="none" stroke="#c26a4a" stroke-width="2"/>
+    <path d="M27 17 L27 39 L45 28 Z" fill="#c26a4a"/>
+    <text x="62" y="36" font-family="Avenir, Avenir Next, Helvetica" font-weight="700" font-size="21" letter-spacing="2.5" fill="#a5523a">MỖI TUẦN · MỘT BẢN NHẠC MỚI</text>
+  </g>
+
+  <!-- headline -->
+  <text x="88" y="272" font-family="PT Serif, Georgia, serif" font-weight="700" font-size="82" fill="#2c2418">Nghe nhạc chậm rãi,</text>
+  <text x="88" y="370" font-family="PT Serif, Georgia, serif" font-weight="700" font-style="italic" font-size="82" fill="#c26a4a">như đang ở nhà.</text>
+
+  <!-- mô tả ngắn -->
+  <text x="92" y="448" font-family="Avenir, Avenir Next, Helvetica" font-weight="500" font-size="27" fill="#6d6152">Không feed. Không quảng cáo. Chỉ có bản nhạc hay — và bạn.</text>
+
+  <!-- gạch nhấn -->
+  <rect x="92" y="494" width="88" height="5" rx="2.5" fill="#d99a3d"/>
+
+  <!-- brand + địa chỉ -->
+  <circle cx="112" cy="558" r="17" fill="#2c2418"/>
+  <circle cx="112" cy="558" r="7.5" fill="#c26a4a"/>
+  <circle cx="112" cy="558" r="2.5" fill="#faf5ec"/>
+  <text x="140" y="569" font-family="PT Serif, Georgia, serif" font-weight="700" font-size="30" fill="#2c2418">Phòng Nhạc</text>
+  <text x="332" y="567" font-family="Avenir, Avenir Next, Helvetica" font-weight="500" font-size="23" fill="#6d6152">· tuanpv47.github.io/phongnhac</text>
+</svg>
