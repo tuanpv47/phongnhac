@@ -25,6 +25,13 @@
 
 const TRACKS = [
   {
+    title: 'Chill 1128',
+    artist: '',
+    tag: '',
+    src: 'https://res.cloudinary.com/txlzqa4u/video/upload/v1795945493/Chill.wav',
+    cover: ''
+  },
+  {
     title: 'Nhịp Mưa Trên Kính Xe',
     artist: '',
     tag: '',
@@ -57,6 +64,20 @@ const TRACKS = [
     artist: '',
     tag: '',
     src: 'https://res.cloudinary.com/txlzqa4u/video/upload/v1795942626/vibe-code-rap.flac',
+    cover: ''
+  },
+  {
+    title: 'Yêu Xuân Điệu',
+    artist: '',
+    tag: '',
+    src: 'https://res.cloudinary.com/txlzqa4u/video/upload/v1795945404/yeu-xuan-dieu.flac',
+    cover: ''
+  },
+  {
+    title: 'Vụt Mất (Wanbi) - Remake',
+    artist: '',
+    tag: '',
+    src: 'https://res.cloudinary.com/txlzqa4u/video/upload/v1795945398/vut-mat-wanbi-1.flac',
     cover: ''
   }
 ];
