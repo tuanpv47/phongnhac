@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#faf5ec" />
+  <title>Phòng Nhạc — Nghe nhạc chậm rãi, như ở nhà</title>
+  <meta name="description" content="Phòng Nhạc là một phòng nghe nhạc nhỏ trên mạng: bấm play, thư giãn cùng những bản nhạc được tuyển chọn mỗi tuần." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎼</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="blob blob-peach" aria-hidden="true"></div>
+  <div class="blob blob-lav" aria-hidden="true"></div>
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-disc" aria-hidden="true"></span>
+        <span class="brand-name">Phòng <em>Nhạc</em></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#tracks">Bản nhạc</a>
+        <a href="#about">Về phòng nhạc</a>
+      </nav>
+      <a href="#tracks" class="btn btn-dark btn-sm">🎼 Nghe ngay</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <span class="kicker">🎧 Mỗi tuần một bản nhạc mới</span>
+        <h1>Nghe nhạc chậm rãi,<br /><em>như đang ở nhà.</em></h1>
+        <p class="lead">
+          Phòng Nhạc là một góc nhỏ trên mạng: không feed, không quảng cáo,
+          không autoplay vô nghĩa. Chỉ có những bản nhạc được tuyển chọn —
+          và bạn.
+        </p>
+        <div class="hero-actions">
+          <a href="#tracks" class="btn btn-primary">Chọn bản nhạc đầu tiên</a>
+        </div>
+        <ul class="hero-notes">
+          <li>☀️ Sáng — nghe cùng cà phê</li>
+          <li>🌙 Tối — nghe trước giờ ngủ</li>
+        </ul>
+      </div>
+
+      <!-- Turntable vẽ bằng CSS -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="turntable">
+          <div class="platter">
+            <div class="vinyl">
+              <div class="vinyl-label"></div>
+            </div>
+          </div>
+          <div class="tonearm">
+            <div class="arm-pivot"></div>
+            <div class="arm-bar"></div>
+            <div class="arm-head"></div>
+          </div>
+          <div class="tt-feet"><span></span><span></span></div>
+        </div>
+        <span class="float-note fn-1">♪</span>
+        <span class="float-note fn-2">♫</span>
+        <span class="float-note fn-3">♩</span>
+      </div>
+    </section>
+
+    <!-- ============ PLAYLIST ============ -->
+    <section id="tracks" class="section container reveal">
+      <div class="section-head">
+        <h2>Hôm nay nghe gì?</h2>
+        <p>Chọn một bản nhạc — nó sẽ phát ở thanh điều khiển phía dưới màn hình.</p>
+      </div>
+
+      <div class="filters">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+          <input id="searchInput" type="search" placeholder="Tìm theo tên bài hoặc nghệ sĩ…" autocomplete="off" />
+        </label>
+        <div class="chips" id="tagChips"></div>
+      </div>
+
+      <ul class="tracks" id="trackList"></ul>
+      <p class="list-empty" id="listEmpty" hidden>Không tìm thấy bản nhạc nào khớp 🥲 — thử từ khoá khác nhé.</p>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section container reveal">
+      <div class="about">
+        <div class="about-quote">
+          <span class="q-mark">“</span>
+          <blockquote>
+            Một phòng nghe nhạc tốt không cần nhiều thứ. Chỉ cần một bản nhạc hợp,
+            một chỗ ngồi thoải mái, và thời gian không bị làm phiền.
+          </blockquote>
+          <span class="q-sign">— Người giữ phòng</span>
+        </div>
+        <div class="about-facts">
+          <div class="fact">
+            <strong>3</strong>
+            <span>nguyên tắc: nhẹ nhàng, chỉn chu, không làm phiền</span>
+          </div>
+          <div class="fact">
+            <strong>∞</strong>
+            <span>số lần được nghe lại — không giới hạn, không đăng nhập</span>
+          </div>
+          <div class="fact">
+            <strong>0</strong>
+            <span>quảng cáo, pop-up, hay nút "đăng ký ngay"</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="brand-name">Phòng <em>Nhạc</em></span>
+      <p>Một phòng nghe nhạc nhỏ trên mạng — đóng cửa khi bạn tắt tab, mở lại bất cứ lúc nào.</p>
+      <p class="fine">© 2025 Phòng Nhạc · Nhạc trong phòng thuộc bản quyền của các tác giả tương ứng.</p>
+    </div>
+  </footer>
+
+  <!-- ============ STICKY PLAYER BAR ============ -->
+  <div class="playerbar" id="playerbar">
+    <div class="container pb-inner">
+      <div class="pb-meta">
+        <div class="pb-art" id="pbArt">♪</div>
+        <div class="pb-text">
+          <strong id="pbTitle">Chưa chọn bản nhạc</strong>
+          <span id="pbArtist">Chọn một bản trong danh sách</span>
+        </div>
+      </div>
+
+      <div class="pb-controls">
+        <button class="pbtn" id="btnShuffle" title="Phát ngẫu nhiên" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        </button>
+        <button class="pbtn" id="btnPrev" title="Bài trước">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20" fill="currentColor"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+        </button>
+        <button class="pbtn pb-main" id="btnPlay" title="Phát / Tạm dừng">
+          <svg id="iconPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg>
+          <svg id="iconPause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <button class="pbtn" id="btnNext" title="Bài sau">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        </button>
+        <button class="pbtn" id="btnRepeat" title="Lặp lại: Tắt" data-mode="0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </button>
+      </div>
+
+      <div class="pb-seek">
+        <span class="time" id="curTime">0:00</span>
+        <input type="range" id="seek" min="0" max="100" step="1" value="0" aria-label="Tua bài hát" />
+        <span class="time" id="durTime">0:00</span>
+      </div>
+
+      <div class="pb-vol">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <input type="range" id="vol" min="0" max="100" value="90" aria-label="Âm lượng" />
+      </div>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/tracks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
