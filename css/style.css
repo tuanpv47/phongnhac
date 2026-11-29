@@ -514,6 +514,33 @@ body:not(.is-playing) .t-eq i { animation-play-state: paused; transform: scaleY(
   border-radius: var(--r);
 }
 
+/* nút thu gọn / xem tất cả danh sách */
+.list-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 20px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.list-toggle:hover {
+  color: var(--terra-deep);
+  border-color: var(--terra);
+  background: rgba(194, 106, 74, 0.05);
+}
+.list-toggle svg { width: 16px; height: 16px; transition: transform 0.25s; }
+.list-toggle.open svg { transform: rotate(180deg); }
+
 /* ---------- About ---------- */
 .about {
   display: grid;

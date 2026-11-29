@@ -67,7 +67,7 @@ const TRACKS = [
     cover: ''
   },
   {
-    title: 'Yêu Xuân Điệu',
+    title: 'Yêu - Xuân Điệu',
     artist: '',
     tag: '',
     src: 'https://res.cloudinary.com/txlzqa4u/video/upload/v1795945404/yeu-xuan-dieu.flac',

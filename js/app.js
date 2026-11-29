@@ -36,6 +36,8 @@ const searchEl   = $("searchInput");
 const chipsEl    = $("tagChips");
 const playerbar  = $("playerbar");
 const toastEl    = $("toast");
+const toggleEl    = $("listToggle");
+const toggleLabel = $("listToggleLabel");
 
 /* ---------- 3. Trạng thái ---------- */
 let queue = [];          // các bản nhạc đang hiển thị (sau lọc)
@@ -45,6 +47,11 @@ let repeatMode = 0;      // 0: tắt, 1: lặp tất cả, 2: lặp một bài
 let toastTimer = null;
 let errNotified = false;
 let activeTag = "Tất cả";
+
+/* Thu gọn danh sách: chỉ hiện COLLAPSED_COUNT bài đầu, tránh trang dài
+   khi thư viện lớn. Đang tìm kiếm/lọc thì luôn hiện hết kết quả. */
+const COLLAPSED_COUNT = 6;
+let expanded = false;
 
 /* gán id ổn định cho từng bài */
 LIBRARY.forEach((t, i) => { t.id = "t" + i; });
@@ -96,6 +103,10 @@ function visibleTracks() {
   });
 }
 
+function isFiltering() {
+  return (searchEl.value || "").trim() !== "" || activeTag !== "Tất cả";
+}
+
 function renderChips() {
   chipsEl.innerHTML = "";
   tagsOf().forEach((tag) => {
@@ -115,11 +126,14 @@ function renderChips() {
 function renderList() {
   listEl.innerHTML = "";
   const items = visibleTracks();
-  queue = items;
+  queue = items;   // queue luôn chứa TOÀN BỘ kết quả lọc -> next/prev/shuffle chạy hết thư viện
 
   emptyEl.hidden = items.length > 0;
 
-  items.forEach((t) => {
+  const filtering = isFiltering();
+  const shown = (filtering || expanded) ? items.length : Math.min(COLLAPSED_COUNT, items.length);
+
+  items.slice(0, shown).forEach((t) => {
     const li = document.createElement("li");
     li.className = "track" + (t.id === currentId ? " active" : "");
     li.dataset.id = t.id;
@@ -178,6 +192,46 @@ function renderList() {
     li.addEventListener("click", () => playIndex(t.id));
     li.append(frag);
     listEl.appendChild(li);
+  });
+
+  /* nút thu gọn / xem tất cả */
+  if (!toggleEl) return;
+  const hasMore = shown < items.length;
+  const canCollapse = expanded && !filtering && items.length > COLLAPSED_COUNT;
+  if (hasMore || canCollapse) {
+    toggleEl.hidden = false;
+    toggleEl.classList.toggle("open", !hasMore);
+    toggleLabel.textContent = hasMore
+      ? `Xem tất cả ${items.length} bản nhạc`
+      : "Thu gọn danh sách";
+  } else {
+    toggleEl.hidden = true;
+  }
+}
+
+/* Đang phát một bài bị ẩn (next/shuffle khi danh sách thu gọn)
+   -> tự mở danh sách và cuộn tới bài đang phát */
+function revealCurrentRow() {
+  if (!currentId) return;
+  if (!isFiltering() && !expanded && queue.findIndex((t) => t.id === currentId) >= COLLAPSED_COUNT) {
+    expanded = true;
+    renderList();
+  }
+  const row = listEl.querySelector(`.track[data-id="${currentId}"]`);
+  if (row) row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+if (toggleEl) {
+  toggleEl.addEventListener("click", () => {
+    expanded = !expanded;
+    renderList();
+    if (expanded) {
+      const rows = listEl.querySelectorAll(".track");
+      const target =
+        (currentId && listEl.querySelector(`.track[data-id="${currentId}"]`)) ||
+        rows[COLLAPSED_COUNT] || rows[rows.length - 1];
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   });
 }
 
@@ -241,6 +295,7 @@ function loadTrack(id) {
 
   ensureBar();
   highlightRow();
+  revealCurrentRow();
   updateMediaSession(t);
 }
 
