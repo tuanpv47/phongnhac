@@ -160,6 +160,19 @@
 
   <!-- ============ STICKY PLAYER BAR ============ -->
   <div class="playerbar" id="playerbar">
+    <!-- Lời bài hát: trượt lên phía trên thanh điều khiển -->
+    <div class="lyrics-panel" id="lyricsPanel" role="region" aria-label="Lời bài hát">
+      <div class="container lyrics-inner">
+        <div class="lyrics-head">
+          <strong id="lyricsTitle">Lời bài hát</strong>
+          <button class="pbtn" id="lyricsClose" title="Đóng lời bài hát" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="lyrics-body" id="lyricsBody"></div>
+      </div>
+    </div>
+
     <div class="container pb-inner">
       <div class="pb-meta">
         <div class="pb-art" id="pbArt">♪</div>
@@ -186,6 +199,9 @@
         <button class="pbtn" id="btnRepeat" title="Lặp lại: Tắt" data-mode="0">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
         </button>
+        <button class="pbtn" id="btnLyrics" title="Lời bài hát" aria-expanded="false" aria-controls="lyricsPanel" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="18" x2="18" y2="18"/></svg>
+        </button>
       </div>
 
       <div class="pb-seek">
@@ -205,6 +221,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="js/tracks.js"></script>
+  <script src="js/lyrics.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

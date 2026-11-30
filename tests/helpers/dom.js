@@ -10,8 +10,9 @@ async function makeWindow() {
   });
   const { window } = dom;
   window.HTMLElement.prototype.scrollIntoView = () => {};
-  // nạp script theo đúng thứ tự index.html: tracks.js rồi app.js
+  // nạp script theo đúng thứ tự index.html: tracks.js → lyrics.js → app.js
   window.eval(fs.readFileSync(path.join(ROOT, 'js', 'tracks.js'), 'utf8'));
+  window.eval(fs.readFileSync(path.join(ROOT, 'js', 'lyrics.js'), 'utf8'));
   window.eval(fs.readFileSync(path.join(ROOT, 'js', 'app.js'), 'utf8'));
   const audio = window.document.getElementById('audio');
   audio.play = () => Promise.resolve();

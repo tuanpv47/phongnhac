@@ -696,6 +696,7 @@ body:not(.is-playing) .t-eq i { animation-play-state: paused; transform: scaleY(
 .pbtn svg { width: 18px; height: 18px; }
 .pbtn:hover { color: var(--ink); background: var(--bg-soft); }
 .pbtn.on { color: var(--terra-deep); background: rgba(194, 106, 74, 0.13); }
+.pbtn:disabled { opacity: 0.35; pointer-events: none; }
 .pbtn[data-mode="2"]::after {
   content: "1";
   position: absolute;
@@ -796,6 +797,78 @@ input[type="range"]::-moz-range-thumb {
   border: 2.5px solid var(--card);
   box-shadow: 0 1px 5px rgba(44, 36, 24, 0.4);
 }
+
+/* ============================================================
+   LYRICS PANEL — trượt lên phía trên thanh điều khiển
+   ============================================================ */
+.lyrics-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  max-height: 40vh;
+  overflow: hidden;
+  background: rgba(255, 253, 248, 0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -10px 34px rgba(74, 56, 36, 0.1);
+  /* đóng: chìm xuống dưới player bar + mờ đi (cùng family với .playerbar) */
+  opacity: 0;
+  transform: translateY(24%);
+  visibility: hidden;
+  transition:
+    transform 0.45s cubic-bezier(0.32, 1.2, 0.4, 1),
+    opacity 0.3s ease,
+    visibility 0s linear 0.45s;
+}
+.lyrics-panel.open {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.45s cubic-bezier(0.32, 1.2, 0.4, 1),
+    opacity 0.3s ease;
+}
+
+.lyrics-inner {
+  max-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 14px;
+  padding-bottom: 18px;
+}
+
+.lyrics-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.lyrics-head strong {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lyrics-head .pbtn { flex: none; width: 34px; height: 34px; }
+
+.lyrics-body {
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 6px;
+}
+.lyrics-body p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink);
+  margin: 0 0 0.45em;
+}
+.lyrics-body p:last-child { margin-bottom: 0; }
+.lyrics-body .lyrics-empty { color: var(--ink-soft); font-style: italic; }
 
 /* ---------- Toast ---------- */
 .toast {
