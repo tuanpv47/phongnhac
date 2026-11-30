@@ -860,6 +860,26 @@ input[type="range"]::-moz-range-thumb {
   overflow-y: auto;
   min-height: 0;
   padding-right: 6px;
+  /* Firefox: scroll mảnh cùng tông mực, track trong suốt */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(60, 48, 32, 0.22) transparent;
+}
+
+/* Thanh scroll của panel lời — chỉ desktop (thiết bị có con trỏ chính xác).
+   Mobile để native overlay tự ẩn, không style. */
+@media (hover: hover) and (pointer: fine) {
+  .lyrics-body::-webkit-scrollbar { width: 8px; }
+  .lyrics-body::-webkit-scrollbar-track { background: transparent; }
+  .lyrics-body::-webkit-scrollbar-thumb {
+    background: rgba(60, 48, 32, 0.18);       /* mực nâu mờ, nằm yên */
+    background-clip: padding-box;
+    border: 2px solid transparent;            /* nở "đường đua": thumb hiệu dụng 4px */
+    border-radius: 99px;
+    transition: background-color 200ms ease-out;
+  }
+  .lyrics-body::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(194, 106, 74, 0.55); /* đất nung — cùng accent chính */
+  }
 }
 .lyrics-body p {
   font-size: 0.95rem;
