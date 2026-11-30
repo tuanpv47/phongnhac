@@ -26,7 +26,8 @@ test('đang mở panel, loadTrack bài không lời → panel đóng, nút disab
   win.loadTrack('t0');
   doc.getElementById('btnLyrics').click();
   assert.equal(doc.getElementById('lyricsPanel').classList.contains('open'), true);
-  win.loadTrack('t1');              // lyrics: ''
+  win.PHONGNHAC_TRACKS[1].lyrics = '';  // ép bài t1 thành không lời (bền với dữ liệu thật)
+  win.loadTrack('t1');
   assert.equal(doc.getElementById('lyricsPanel').classList.contains('open'), false);
   assert.equal(doc.getElementById('btnLyrics').disabled, true);
 });
