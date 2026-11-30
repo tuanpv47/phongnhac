@@ -1,7 +1,7 @@
 # 🎼 Phòng Nhạc
 
 <p align="center">
-  <img src="assets/og-cover.png" alt="Phòng Nhạc — đĩa than và nốt nhạc trên nền giấy kem" width="100%" />
+  <img src="https://phongnhac.cloud/assets/og-cover.png" alt="Phòng Nhạc — đĩa than và nốt nhạc trên nền giấy kem" width="100%" />
 </p>
 
 > Nghe nhạc chậm rãi, như đang ở nhà.
