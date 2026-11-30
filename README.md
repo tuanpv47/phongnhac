@@ -9,7 +9,7 @@
 **Phòng Nhạc** là một phòng nghe nhạc nhỏ trên mạng: không feed, không quảng cáo,
 không autoplay vô nghĩa. Chỉ có những bản nhạc được tuyển chọn — và bạn.
 
-🔗 **Xem bản chạy thật:** https://tuanpv47.github.io/phongnhac/
+🔗 **Xem bản chạy thật:** https://phongnhac.cloud
 
 ---
 
