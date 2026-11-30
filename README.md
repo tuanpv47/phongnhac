@@ -19,3 +19,4 @@ không autoplay vô nghĩa. Chỉ có những bản nhạc được tuyển ch�
 - 🔍 **Tìm kiếm & lọc** — tìm theo tên bài hoặc nghệ sĩ, lọc nhanh theo chip tag
 - 📱 **Thanh điều khiển dính đáy màn hình** — thoát bài đang phát vẫn hiện ở mọi nơi trên trang
 - 🎨 **Đĩa than vẽ bằng CSS** — hero có bàn quay kim giữa, chấm màu pastel trôi nhẹ
+- 📝 **Lời bài hát** — bấm nút Lời trên thanh phát để xem lời, cuộn thoải mái ngay trên trang

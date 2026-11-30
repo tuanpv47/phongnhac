@@ -20,7 +20,9 @@
    ──────────────────────
    1. Copy một khối { ... } có sẵn, dán xuống cuối danh sách.
    2. Điền: title / artist / tag (chip lọc) / src (link trực tiếp) / cover.
-   3. Lưu file, tải lại trang là xong.
+   3. (Tuỳ chọn) Điền lyrics — lời bài hát, xuống dòng bằng Enter;
+      để '' nếu bản nhạc không lời (nút "Lời" sẽ tự ẩn/mờ đi).
+   4. Lưu file, tải lại trang là xong.
    ============================================================ */
 
 const TRACKS = [
@@ -29,56 +31,64 @@ const TRACKS = [
     artist: '',
     tag: '',
     src: 'https://res.cloudinary.com/txlzqa4u/video/upload/v1795945493/Chill.wav',
-    cover: ''
+    cover: '',
+    lyrics: ''
   },
   {
     title: 'Nhịp Mưa Trên Kính Xe',
     artist: '',
     tag: '',
     src: 'https://res.cloudinary.com/txlzqa4u/video/upload/v1795942225/Nhi%CC%A3p_mu%CC%9Ba_tre%CC%82n_ki%CC%81nh_xe.flac',
-    cover: ''
+    cover: '',
+    lyrics: ''
   },
   {
     title: 'Chiều Đèn Vàng',
     artist: '',
     tag: '',
     src: 'https://res.cloudinary.com/txlzqa4u/video/upload/v1795942218/Chie%CC%82%CC%80u_%C4%90e%CC%80n_Va%CC%80ng.flac',
-    cover: ''
+    cover: '',
+    lyrics: ''
   },
   {
     title: 'Lofi Christmas',
     artist: '',
     tag: '',
     src: 'https://res.cloudinary.com/txlzqa4u/video/upload/v1795942579/lofi_christmas2.flac',
-    cover: ''
+    cover: '',
+    lyrics: ''
   },
   {
     title: 'Giáng Sinh',
     artist: '',
     tag: '',
     src: 'https://res.cloudinary.com/txlzqa4u/video/upload/v1795942584/Gia%CC%81ng_Sinh_1.flac',
-    cover: ''
+    cover: '',
+    lyrics: ''
   },
   {
     title: 'Vibe Code Rap',
     artist: '',
     tag: '',
     src: 'https://res.cloudinary.com/txlzqa4u/video/upload/v1795942626/vibe-code-rap.flac',
-    cover: ''
+    cover: '',
+    lyrics: ''
   },
   {
     title: 'Yêu - Xuân Điệu',
     artist: '',
     tag: '',
     src: 'https://res.cloudinary.com/txlzqa4u/video/upload/v1795945404/yeu-xuan-dieu.flac',
-    cover: ''
+    cover: '',
+    lyrics: ''
   },
   {
     title: 'Vụt Mất (Wanbi) - Remake',
     artist: '',
     tag: '',
     src: 'https://res.cloudinary.com/txlzqa4u/video/upload/v1795945398/vut-mat-wanbi-1.flac',
-    cover: ''
+    cover: '',
+    lyrics: ''
   }
 ];
 
