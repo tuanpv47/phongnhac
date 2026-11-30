@@ -35,6 +35,11 @@ const emptyEl    = $("listEmpty");
 const searchEl   = $("searchInput");
 const chipsEl    = $("tagChips");
 const playerbar  = $("playerbar");
+const lyricsBtn    = $("btnLyrics");
+const lyricsPanel  = $("lyricsPanel");
+const lyricsTitleEl = $("lyricsTitle");
+const lyricsBodyEl  = $("lyricsBody");
+const lyricsCloseBtn = $("lyricsClose");
 const toastEl    = $("toast");
 const toggleEl    = $("listToggle");
 const toggleLabel = $("listToggleLabel");
@@ -47,6 +52,7 @@ let repeatMode = 0;      // 0: tắt, 1: lặp tất cả, 2: lặp một bài
 let toastTimer = null;
 let errNotified = false;
 let activeTag = "Tất cả";
+let lyricsOpen = false;   // panel lời bài hát đang mở? (đóng mặc định, không auto-mở)
 
 /* Thu gọn danh sách: chỉ hiện COLLAPSED_COUNT bài đầu, tránh trang dài
    khi thư viện lớn. Đang tìm kiếm/lọc thì luôn hiện hết kết quả. */
@@ -55,6 +61,53 @@ let expanded = false;
 
 /* gán id ổn định cho từng bài */
 LIBRARY.forEach((t, i) => { t.id = "t" + i; });
+
+/* ---------- 4. Lời bài hát ----------
+   normalize/hasLyrics ở js/lyrics.js (window.PhongNhacLyrics).
+   Panel nằm trong .playerbar, trượt lên PHÍA TRÊN thanh điều khiển.
+   Nguyên tắc: không auto-mở, đóng khi bài không có lời, nội dung luôn
+   là của bài ĐANG phát (refreshLyricsPanel gọi trong loadTrack). */
+function currentTrack() {
+  return LIBRARY.find((t) => t.id === currentId) || null;
+}
+
+function setLyricsPanel(open) {
+  lyricsOpen = !!open;
+  lyricsPanel.classList.toggle("open", lyricsOpen);
+  lyricsBtn.setAttribute("aria-expanded", String(lyricsOpen));
+}
+
+function refreshLyricsPanel() {
+  const t = currentTrack();
+  const has = window.PhongNhacLyrics
+    ? window.PhongNhacLyrics.hasLyrics(t)
+    : false;
+  lyricsBtn.disabled = !has;
+
+  lyricsTitleEl.textContent = t && t.title
+    ? "Lời bài hát — " + t.title
+    : "Lời bài hát";
+
+  lyricsBodyEl.innerHTML = "";               // chỉ element tạo mới, nội dung chèn bằng textContent
+  const lines = window.PhongNhacLyrics
+    ? window.PhongNhacLyrics.normalize(t && t.lyrics)
+    : [];
+  if (!lines.length || !has) {
+    const p = document.createElement("p");
+    p.className = "lyrics-empty";
+    p.textContent = "Bản này chưa có lời.";
+    lyricsBodyEl.appendChild(p);
+  } else {
+    lines.forEach((line) => {
+      const p = document.createElement("p");
+      p.textContent = line;                  // nguyên văn, không bao giờ interpreted như HTML
+      lyricsBodyEl.appendChild(p);
+    });
+  }
+
+  // panel đang mở mà bài mới không có lời -> đóng cho đỡ trống trải
+  if (lyricsOpen && !has) setLyricsPanel(false);
+}
 
 /* ---------- 5. Link phát ----------
    src là link trực tiếp đến file audio -> dùng nguyên.
@@ -296,6 +349,7 @@ function loadTrack(id) {
   ensureBar();
   highlightRow();
   revealCurrentRow();
+  refreshLyricsPanel();
   updateMediaSession(t);
 }
 
@@ -399,6 +453,9 @@ repeatBtn.addEventListener("click", () => {
   repeatBtn.title = names[repeatMode];
   toast(names[repeatMode] + (repeatMode === 2 ? " 🔁" : repeatMode === 1 ? " 🔂" : ""), "info", 1600);
 });
+
+lyricsBtn.addEventListener("click", () => setLyricsPanel(!lyricsOpen));
+lyricsCloseBtn.addEventListener("click", () => setLyricsPanel(false));
 
 /* Seek */
 seekEl.addEventListener("input", () => {
@@ -515,6 +572,7 @@ if ("IntersectionObserver" in window) {
 /* ---------- 16. Khởi động ---------- */
 renderChips();
 renderList();
+refreshLyricsPanel();
 
 if (!queue.length) {
   listEl.innerHTML = "";
